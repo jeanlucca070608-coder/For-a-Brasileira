@@ -5,54 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Força Brasileira</title>
 <style>
-:root{--bg:#101711;--panel:#1b281e;--green:#28633b;--gold:#e5c66b;--muted:#b9c5ba;--line:#344638}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7f2;font:16px system-ui,Arial,sans-serif}
-header{padding:28px 18px;text-align:center;background:linear-gradient(140deg,#173d25,#101711 70%);border-bottom:1px solid var(--line)}
-.flag{font-size:38px}h1{margin:8px 0;color:var(--gold);font-size:clamp(26px,6vw,38px)}header p{margin:0;color:var(--muted)}
-nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#121d15;position:sticky;top:0;z-index:2}
-nav a{white-space:nowrap;color:#fff;text-decoration:none;background:var(--panel);padding:9px 12px;border-radius:9px;font-size:14px}
-main{max-width:850px;margin:auto;padding:18px}
-section{margin:18px 0;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:15px}
-h2{margin:0 0 12px;color:var(--gold)}h3{margin:8px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.tile,.item{padding:14px;background:#142019;border:1px solid var(--line);border-radius:12px}
-.tile .emoji{font-size:28px}button{border:0;border-radius:9px;padding:10px 13px;background:var(--green);color:white;font-weight:650;cursor:pointer}
-button.secondary{background:#344638}button:disabled{opacity:.5}
-small,.muted{color:var(--muted)}ul{padding-left:20px;line-height:1.8}
-input,textarea,select{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0e1711;color:white;margin:6px 0 10px}
-.row{display:flex;gap:8px;align-items:center}.row input{flex:1}
-.notice{padding:12px;border-radius:10px;background:#302b19;color:#f2df9c;font-size:14px}
-footer{text-align:center;color:var(--muted);padding:24px;font-size:12px}
+:root{--bg:#101711;--panel:#1b281e;--green:#28633b;--gold:#e5c66b;--muted:#b9c5ba}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f5f7f5;font-family:Arial,sans-serif}
+header{padding:24px 16px;text-align:center;background:linear-gradient(135deg,#14291b,#28633b)}
+header h1{margin:8px 0;color:var(--gold)}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:#18231b;position:sticky;top:0}
+a,button{color:#fff;background:#344638;border:0;border-radius:9px;padding:10px 13px;text-decoration:none;cursor:pointer}
+main{max-width:900px;margin:auto;padding:16px}
+section,.tile,.item{background:var(--panel);border:1px solid #35483a;border-radius:12px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+h2{color:var(--gold);margin-top:0}
+small,.muted{color:var(--muted)}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid #647568;margin:7px 0;background:#0d140f;color:white}
+.hidden{display:none}
+.notice{padding:12px;background:#302b19;border-radius:9px;color:#f5dfa0}
+#assistant{position:fixed;right:14px;bottom:14px;width:min(340px,calc(100vw - 28px));background:#1b281e;border:1px solid var(--gold);border-radius:14px;padding:14px;box-shadow:0 4px 22px #0009}
+#assistant button{margin:3px}
+footer{text-align:center;color:var(--muted);padding:24px}
 </style>
 </head>
 <body>
-<header><div class="flag">🇧🇷</div><h1>FORÇA BRASILEIRA</h1><p>Portal comunitário demonstrativo</p></header>
+<header><div style="font-size:36px">🇧🇷</div><h1>FORÇA BRASILEIRA</h1><p>Portal demonstrativo de organização e treinamento</p></header>
 <nav>
-<a href="#forcas">Forças</a><a href="#treinos">Treinamentos</a><a href="#chat">Chat geral</a><a href="#privados">Chats por força</a><a href="#ranking">TOP 10</a><a href="#admin">Admin</a>
+<a href="#forcas">Forças</a><a href="#treinos">Treinamentos</a><a href="#ranking">TOP 10</a><a href="#chat">Chat demonstrativo</a><a href="#admin">Administrador</a>
 </nav>
 <main>
 <section id="forcas"><h2>Escolha uma força</h2><div class="grid">
-<div class="tile"><div class="emoji">🪖</div><h3>Exército</h3><p class="muted">Área demonstrativa do Exército.</p><a href="#privados"><button>Ver área</button></a></div>
-<div class="tile"><div class="emoji">⚓</div><h3>Marinha</h3><p class="muted">Área demonstrativa da Marinha.</p><a href="#privados"><button>Ver área</button></a></div>
-<div class="tile"><div class="emoji">✈️</div><h3>Aeronáutica</h3><p class="muted">Área demonstrativa da Aeronáutica.</p><a href="#privados"><button>Ver área</button></a></div>
+<div class="tile">🪖 <h3>Exército</h3><p>Área demonstrativa do Exército.</p></div>
+<div class="tile">⚓ <h3>Marinha</h3><p>Área demonstrativa da Marinha.</p></div>
+<div class="tile">✈️ <h3>Aeronáutica</h3><p>Área demonstrativa da Aeronáutica.</p></div>
 </div></section>
-<section id="treinos"><h2>🎖️ Central de treinamentos</h2><div class="grid">
-<div class="item"><b>Treinamento básico</b><p class="muted">Disciplina, respeito e hierarquia.</p></div>
-<div class="item"><b>Condicionamento físico</b><p class="muted">Atividades físicas seguras e adequadas.</p></div>
-<div class="item"><b>Marcha cerimonial</b><p class="muted">Organização e cerimônias.</p></div>
-<div class="item"><b>Liderança</b><p class="muted">Comunicação e trabalho em equipe.</p></div>
-<div class="item"><b>Primeiros socorros</b><p class="muted">Noções de prevenção e pedido de ajuda.</p></div>
-</div></section>
-<section id="chat"><h2>💬 Chat geral — demonstração</h2><div class="item"><b>Administrador</b><p>Bem-vindos ao Força Brasileira! 🇧🇷</p></div><p class="muted">O chat ainda é apenas uma prévia. Para trocar mensagens reais será necessário configurar um serviço de chat e regras de segurança.</p></section>
-<section id="privados"><h2>🔒 Chats por força — demonstração</h2><div class="grid">
-<div class="item"><b>🪖 Chat do Exército</b><p class="muted">Área separada demonstrativa.</p></div>
-<div class="item"><b>⚓ Chat da Marinha</b><p class="muted">Área separada demonstrativa.</p></div>
-<div class="item"><b>✈️ Chat da Aeronáutica</b><p class="muted">Área separada demonstrativa.</p></div>
-</div><p class="notice">A separação visual não garante privacidade. Não compartilhe dados pessoais; chats privados reais precisam de autenticação e controle de acesso no servidor.</p></section>
-<section id="ranking"><h2>🏆 TOP 10 — exemplo</h2><ol>
-<li>Participante 01 — 1.500 pontos</li><li>Participante 02 — 1.300 pontos</li><li>Participante 03 — 1.100 pontos</li><li>Participante 04 — 950 pontos</li><li>Participante 05 — 850 pontos</li><li>Participante 06 — 700 pontos</li><li>Participante 07 — 600 pontos</li><li>Participante 08 — 500 pontos</li><li>Participante 09 — 400 pontos</li><li>Participante 10 — 300 pontos</li>
-</ol><small>Participantes e pontuações fictícios para demonstração. UPs e níveis não são armazenados.</small></section>
-<section id="admin"><h2>👑 Área administrativa — prévia</h2><p>Esta seção é apenas ilustrativa. Não existe login nem proteção real neste arquivo público.</p><label for="senha">Senha de demonstração (não é uma senha segura):</label><input id="senha" type="password" placeholder="Não use sua senha pessoal"><button onclick="document.getElementById('aviso').textContent='Prévia ilustrativa: para um painel real, é preciso criar autenticação segura no servidor.'">Ver aviso</button><p id="aviso" class="muted" aria-live="polite"></p><div class="notice">O painel real, com controle exclusivo do administrador para UPs e LEVELs, precisa de autenticação no servidor. Não coloque senhas ou dados pessoais neste arquivo.</div></section>
+<section id="treinos"><h2>🎖️ Central de treinamentos</h2>
+<div class="item"><b>Treinamento básico</b><p class="muted">Orientações gerais e regras de convivência.</p></div>
+<div class="item"><b>Condicionamento físico seguro</b><p class="muted">Hábitos saudáveis e atividades adequadas à idade, sem desafios extremos.</p></div>
+<div class="item"><b>Marcha cerimonial</b><p class="muted">Noções de organização em cerimônias.</p></div>
+<div class="item"><b>Liderança e primeiros socorros</b><p class="muted">Conteúdo educativo e prevenção.</p></div></section>
+<section id="ranking"><h2>🏆 TOP 10 demonstrativo</h2><ol><li>Participante Alfa — 120 pontos</li><li>Participante Bravo — 105 pontos</li><li>Participante Charlie — 90 pontos</li><li>Participante Delta — 80 pontos</li><li>Participante Eco — 70 pontos</li></ol><small>Nomes e pontuações fictícios, apenas para demonstração.</small></section>
+<section id="chat"><h2>💬 Chat demonstrativo</h2><p>Este espaço é apenas uma demonstração visual. Não envia mensagens a outros participantes.</p><input id="msg" placeholder="Escreva uma mensagem de teste"><button onclick="demoMessage()">Enviar teste</button><p id="chatReply" class="muted"></p></section>
+<section id="admin"><h2>🔐 Área do administrador</h2><p>Entre com o código de demonstração para visualizar o painel.</p>
+<label for="adminCode">Código demonstrativo</label><input id="adminCode" type="password" placeholder="Digite o código">
+<button onclick="login()">Entrar</button><p id="loginStatus" class="muted" aria-live="polite"></p>
+<div id="adminPanel" class="hidden"><h3>Painel demonstrativo</h3><p>Você entrou no painel local de demonstração.</p><p>As ações abaixo não alteram contas, níveis ou dados de participantes.</p>
+<div class="grid"><div class="tile"><b>Participantes</b><p>Área ilustrativa</p></div><div class="tile"><b>UP e LEVEL</b><p>Controles fictícios</p></div><div class="tile"><b>Gerenciar forças</b><p>Área ilustrativa</p></div></div>
+<button onclick="logout()">Sair do painel</button></div>
+<p class="notice"><b>Aviso:</b> este login é somente uma brincadeira/demonstração. O código fica visível no código-fonte do site público e não protege o painel de verdade. Não use senha pessoal nem coloque dados privados aqui.</p>
+</section>
 </main>
-<footer>Projeto demonstrativo independente. Não é um canal oficial nem representa as Forças Armadas do Brasil.</footer>
+<div id="assistant"><b>🤖 Assistente Força Brasileira</b><p id="botText" class="muted">Olá! Posso ajudar a abrir as áreas deste site.</p>
+<div><button onclick="go('forcas')">Forças</button><button onclick="go('treinos')">Treinamentos</button><button onclick="go('ranking')">TOP 10</button><button onclick="go('chat')">Chat</button></div>
+<input id="botInput" placeholder="Ex.: abrir treinamentos"><button onclick="askBot()">Enviar</button>
+</div>
+<footer>Força Brasileira — projeto demonstrativo</footer>
+<script>
+/* Código de acesso apenas demonstrativo. Não é autenticação segura. */
+const DEMO_CODE = "101711";
+function login(){
+ const value=document.getElementById('adminCode').value;
+ const status=document.getElementById('loginStatus');
+ if(value===DEMO_CODE){document.getElementById('adminPanel').classList.remove('hidden');status.textContent='Acesso demonstrativo liberado.';}
+ else{status.textContent='Código incorreto. Confira e tente novamente.';document.getElementById('adminPanel').classList.add('hidden');}
+}
+function logout(){document.getElementById('adminPanel').classList.add('hidden');document.getElementById('adminCode').value='';document.getElementById('loginStatus').textContent='Você saiu do painel.';}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function demoMessage(){const m=document.getElementById('msg').value.trim();document.getElementById('chatReply').textContent=m?'Mensagem de teste: '+m:'Digite uma mensagem primeiro.';}
+function askBot(){
+ const q=document.getElementById('botInput').value.toLowerCase();
+ let id='';
+ if(q.includes('força')||q.includes('exército')||q.includes('marinha')||q.includes('aeronáutica'))id='forcas';
+ else if(q.includes('treino'))id='treinos';
+ else if(q.includes('top')||q.includes('ranking'))id='ranking';
+ else if(q.includes('chat'))id='chat';
+ else if(q.includes('admin')||q.includes('administrador'))id='admin';
+ if(id){go(id);document.getElementById('botText').textContent='Abrindo a área solicitada!';}
+ else{document.getElementById('botText').textContent='Posso abrir Forças, Treinamentos, TOP 10, Chat ou Administrador. Experimente escrever “abrir treinamentos”.';}
+}
+</script>
 </body></html>
